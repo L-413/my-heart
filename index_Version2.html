@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>你的心为谁跳动</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #f5dce7;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(116, 49, 80, 0.22), transparent 55%),
+        linear-gradient(160deg, #17151c, #241720 55%, #17151c);
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    .scene {
+      width: min(900px, 90vw);
+      text-align: center;
+    }
+
+    .caption {
+      margin-bottom: 42px;
+      color: #eab5ca;
+      font-size: clamp(24px, 5vw, 42px);
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      text-shadow: 0 0 24px rgba(238, 132, 174, 0.28);
+    }
+
+    .monitor {
+      position: relative;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-top: 1px solid rgba(236, 147, 183, 0.12);
+      border-bottom: 1px solid rgba(236, 147, 183, 0.12);
+      background: rgba(15, 13, 18, 0.28);
+    }
+
+    .monitor::before,
+    .monitor::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .monitor::before {
+      background-image:
+        linear-gradient(rgba(230, 137, 174, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(230, 137, 174, 0.045) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .monitor::after {
+      background: linear-gradient(
+        90deg,
+        #1c171f 0%,
+        transparent 18%,
+        transparent 82%,
+        #1c171f 100%
+      );
+    }
+
+    svg {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .trace {
+      fill: none;
+      stroke: #f08bb4;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1100;
+      stroke-dashoffset: 1100;
+      filter: drop-shadow(0 0 6px rgba(240, 139, 180, 0.8));
+      animation: draw 4.5s linear infinite;
+    }
+
+    .hint {
+      margin-top: 34px;
+      color: rgba(232, 191, 208, 0.48);
+      font-size: 13px;
+      letter-spacing: 0.3em;
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .trace {
+        animation: none;
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="scene">
+    <div class="caption">你的心为谁跳动</div>
+
+    <div class="monitor" aria-label="粉色心电图动画">
+      <svg viewBox="0 0 900 180" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          class="trace"
+          d="M 0 92
+             L 150 92
+             L 185 92
+             L 205 82
+             L 222 104
+             L 245 92
+             L 300 92
+             L 322 92
+             L 345 38
+             L 370 145
+             L 397 67
+             L 420 92
+             L 510 92
+             L 535 92
+             L 553 84
+             L 570 101
+             L 590 92
+             L 650 92
+             L 674 92
+             L 697 48
+             L 720 137
+             L 746 72
+             L 769 92
+             L 900 92"
+        />
+      </svg>
+    </div>
+
+    <div class="hint">有些心跳，藏着没有说出口的话</div>
+  </main>
+</body>
+</html>
